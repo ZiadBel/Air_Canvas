@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Air Canvas Web Pro</title>
+    <link rel="stylesheet" href="style.css">
+    <!-- MediaPipe Libraries -->
+    <script src="https://cdn.jsdelivr.net/npm/@mediapipe/hands/hands.js" crossorigin="anonymous"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@mediapipe/camera_utils/camera_utils.js" crossorigin="anonymous"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@mediapipe/drawing_utils/drawing_utils.js" crossorigin="anonymous"></script>
+</head>
+<body>
+    <div class="app-container">
+        <!-- Background Video (Hidden but used as source) -->
+        <video class="input_video" style="display:none;" playsinline></video>
+        
+        <!-- Main Drawing Canvas -->
+        <canvas class="output_canvas"></canvas>
+
+        <!-- Floating UI Toolbar -->
+        <div class="toolbar glass">
+            <div class="tool-btn active" data-color="#0000FF" style="--color: #0000FF;"><span>BLUE</span></div>
+            <div class="tool-btn" data-color="#00FF00" style="--color: #00FF00;"><span>GREEN</span></div>
+            <div class="tool-btn" data-color="#FF0000" style="--color: #FF0000;"><span>RED</span></div>
+            <div class="tool-btn" data-color="#FF00FF" style="--color: #FF00FF;"><span>MAGENTA</span></div>
+            <div class="tool-btn eraser" data-tool="eraser"><span>ERASER</span></div>
+            <div class="tool-btn clear" data-tool="clear"><span>CLEAR</span></div>
+        </div>
+
+        <!-- FPS Counter & Status -->
+        <div class="status-bar glass">
+            <div id="fps-counter">FPS: 0</div>
+            <div id="mode-indicator">MODE: SELECTION</div>
+        </div>
+
+        <!-- Initial Loader -->
+        <div id="loader" class="loader-overlay">
+            <div class="loader-content">
+                <h2>Air Canvas Web</h2>
+                <p>Initializing Camera and AI...</p>
+                <div class="spinner"></div>
+            </div>
+        </div>
+        
+        <!-- Instructions -->
+        <div class="instructions glass">
+            <p>☝️ <b>1 Finger:</b> Draw | ✌️ <b>2 Fingers:</b> Select Tool</p>
+        </div>
+    </div>
+
+    <script src="main.js"></script>
+</body>
+</html>
